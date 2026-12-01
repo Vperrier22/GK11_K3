@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie geht’s denn so? – Wortschatz-Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2e7d32; --g2:#43a047; --gl:#e8f5e9; --y:#fbc02d; --yl:#fff8d6; --ink:#1b2a1c;
+  --ok:#2e7d32; --okbg:#dff3e0; --ko:#c62828; --kobg:#fde3e3; --r:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--yl),#fff 340px);min-height:100vh}
+h1,h2,h3,.chewy{font-family:Chewy,cursive;font-weight:400;letter-spacing:.3px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+
+/* header */
+header{background:var(--g);color:#fff;border-radius:0 0 var(--r) var(--r);padding:16px 20px;box-shadow:0 6px 0 var(--y)}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto}
+header h1{margin:0;font-size:2.3rem;line-height:1}
+header .kick{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;opacity:.9}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{background:#fff;color:var(--g);border-radius:999px;padding:6px 14px;font-weight:800;border:0;font-size:1rem}
+.pill.y{background:var(--y);color:var(--ink)}
+#timer{font-family:Chewy;font-size:1.6rem;min-width:88px;text-align:center}
+#timer.warn{color:var(--ko)}
+
+/* nav */
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav button{border:2px solid var(--g);background:#fff;color:var(--g);border-radius:14px;padding:7px 12px;font-weight:800;font-size:.9rem;display:flex;gap:6px;align-items:center}
+nav button.on{background:var(--g);color:#fff}
+nav button .st{font-size:.8rem}
+nav button.done:not(.on){background:var(--gl)}
+
+/* cards */
+.card{background:#fff;border-radius:var(--r);box-shadow:0 3px 14px rgba(0,0,0,.08);padding:18px 20px;margin:14px 0;border-top:6px solid var(--g2)}
+.mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mh h2{margin:0;font-size:1.8rem;color:var(--g)}
+.mh .de{font-style:italic;font-weight:700;color:#5b6b5c}
+.mh .time{margin-left:auto;background:var(--yl);border:2px solid var(--y);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.9rem}
+.cons{background:var(--gl);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:var(--yl);border:2px dashed var(--y);border-radius:14px;padding:10px;margin-bottom:12px}
+.bank span{background:#fff;border-radius:10px;padding:3px 10px;font-weight:800;border:1.5px solid var(--y)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:10px 18px;font-weight:800;font-size:1rem;background:var(--g);color:#fff;box-shadow:0 4px 0 #1b5e20}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1b5e20}
+.btn.sec{background:#fff;color:var(--g);border:2px solid var(--g);box-shadow:none}
+.btn.y{background:var(--y);color:var(--ink);box-shadow:0 4px 0 #c49000}
+.res{font-weight:800;font-size:1.1rem}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+select,input[type=text]{font-family:inherit;font-size:1rem;padding:7px 10px;border:2px solid #b9c9ba;border-radius:10px;background:#fff;color:var(--ink);font-weight:700}
+select:focus,input:focus{outline:3px solid var(--y);border-color:var(--g)}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.ko{border-color:var(--ko)!important;background:var(--kobg)!important}
+
+/* flashcards */
+.fl{perspective:800px;height:110px;cursor:pointer}
+.fl .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fl.flip .in{transform:rotateY(180deg)}
+.fl .f,.fl .b{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;backface-visibility:hidden;font-weight:800;font-size:1.05rem}
+.fl .f{background:var(--g);color:#fff;box-shadow:0 4px 0 #1b5e20}
+.fl .b{background:var(--yl);border:2px solid var(--y);transform:rotateY(180deg)}
+.fl.seen .f::after{content:"✓";position:absolute;top:6px;right:10px;font-size:.9rem;opacity:.8}
+
+/* faces */
+.face{text-align:center;background:var(--gl);border-radius:16px;padding:10px}
+.face svg{width:96px;height:96px}
+.face select{width:100%;margin-top:6px}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{height:86px;border-radius:14px;border:0;font-weight:800;font-size:1rem;background:var(--g);color:#fff;box-shadow:0 4px 0 #1b5e20;padding:6px}
+.mc.open{background:var(--yl);color:var(--ink);box-shadow:0 4px 0 var(--y)}
+.mc.fr.open{background:#fff;border:2px solid var(--y)}
+.mc.found{background:var(--okbg);color:var(--ok);box-shadow:none;border:2px solid var(--ok)}
+.mc.bad{background:var(--kobg);color:var(--ko)}
+
+/* rows */
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fafcf8;border:1.5px solid #e2ebe2;border-radius:14px;padding:8px 12px}
+.row .l{font-weight:800;min-width:130px}
+.neq{font-family:Chewy;font-size:1.5rem;color:var(--g)}
+.scr{font-family:Chewy;font-size:1.6rem;letter-spacing:6px;color:var(--g);background:var(--yl);border-radius:10px;padding:0 10px}
+.hint{color:#5b6b5c;font-style:italic}
+
+/* qcm */
+.q{background:#fafcf8;border:1.5px solid #e2ebe2;border-radius:14px;padding:10px 12px}
+.q .sit{font-weight:700;margin-bottom:6px}
+.q label{display:block;padding:5px 8px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-weight:600}
+.q label:hover{background:var(--gl)}
+.q input{margin-right:8px;accent-color:var(--g)}
+
+/* dialog */
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+.who{font-family:Chewy;font-size:1.25rem;padding:2px 10px;border-radius:10px;text-align:center}
+.who.L{background:var(--yl);color:#8a6500}
+.who.J{background:var(--gl);color:var(--g)}
+.dl input{width:150px;padding:4px 8px}
+
+/* blitz */
+.bt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bt .fr{min-width:220px;font-weight:700}
+.bt input{flex:1;min-width:200px}
+#blitzClock{font-family:Chewy;font-size:1.5rem;color:var(--g)}
+
+/* bilan */
+table.sc{border-collapse:collapse;width:100%}
+table.sc td{padding:8px 10px;border-bottom:1px solid #e2ebe2;font-weight:700}
+table.sc td:last-child{text-align:right}
+.big{font-family:Chewy;font-size:3rem;color:var(--g);text-align:center}
+.self label{display:block;margin:6px 0;font-weight:600}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:var(--r);padding:20px;max-width:380px;width:100%;border-top:6px solid var(--y)}
+.mbox h3{margin:0 0 8px;font-size:1.6rem;color:var(--g)}
+#key h3{color:var(--g);margin:16px 0 6px;font-size:1.35rem}
+#key ol{margin:0;padding-left:22px} #key li{margin:2px 0}
+#key b{background:var(--okbg);padding:0 5px;border-radius:5px}
+.banner{display:none;background:var(--ko);color:#fff;text-align:center;font-weight:800;padding:10px;border-radius:14px;margin-top:12px}
+footer{text-align:center;color:#6b7a6c;font-size:.85rem;padding:24px 0 30px}
+@media (max-width:600px){.mem{grid-template-columns:repeat(3,1fr)} header h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <div class="kick">geni@l klick · Kapitel 3 · Wort-Schatz S. 18–21</div>
+      <h1>Wie geht’s denn so? 😊😡😢</h1>
+    </div>
+    <div class="tools">
+      <button class="pill y" id="tBtn">▶ Start</button>
+      <span class="pill" id="timer">35:00</span>
+      <span class="pill">⭐ <span id="total">0</span> / <span id="max">0</span></span>
+      <button class="pill" id="keyBtn">🔒 Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="banner">⏰ Les 35 minutes sont écoulées ! Termine ta mission et va voir ton bilan.</div>
+  <div class="card" style="border-top-color:var(--y)">
+    <b>Bienvenue !</b> Tu as <b>35 minutes</b> pour réussir 9 missions sur le vocabulaire des émotions, de la joie et des disputes.
+    Clique sur <b>▶ Start</b>, fais les missions dans l’ordre et clique sur <b>Vérifier</b> à la fin de chaque mission. Tu peux corriger tes erreurs et vérifier à nouveau.
+    Garde ton <b>Wort-Schatz (p. 18–21)</b> à côté de toi si tu as besoin d’aide. Viel Spaß! 💪
+  </div>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <footer>V. Kalinijabo · geni@l klick · Kapitel 3</footer>
+</div>
+
+<div class="modal" id="pwModal">
+  <div class="mbox">
+    <h3>🔒 Corrigé</h3>
+    <p>Réservé à l’enseignante. Entre le mot de passe :</p>
+    <input type="text" id="pw" autocomplete="off" style="width:100%;-webkit-text-security:disc">
+    <p id="pwErr" style="color:var(--ko);font-weight:800;display:none">Mot de passe incorrect.</p>
+    <div class="actions"><button class="btn" id="pwOk">Ouvrir</button><button class="btn sec" id="pwCancel">Annuler</button></div>
+  </div>
+</div>
+
+<script>
+/* ======================= DATA ======================= */
+const CARDS=[["froh","content-e"],["sauer","fâché-e"],["wütend","furieux / furieuse"],["ängstlich","anxieux, avoir peur"],
+["enttäuscht","déçu-e"],["genervt","énervé-e, agacé-e"],["nervig","énervant-e"],["gut drauf sein","être de bonne humeur"],
+["die Stimmung","l’ambiance"],["der Streit","la dispute"],["sich streiten","se disputer"],["sich freuen","se réjouir"],
+["sich ärgern","s’énerver, se fâcher"],["sich aufregen","s’énerver"],["weinen","pleurer"],["lachen","rire"],
+["sich entschuldigen","s’excuser"],["einverstanden","d’accord"],["die Note","la note"],["vergessen","oublier"],
+["die Wahrheit","la vérité"],["der Quatsch","les bêtises"],["Lass mich in Ruhe!","Laisse-moi tranquille !"],["Tut mir leid.","Je suis désolé-e."]];
+
+const FACES=[["wuetend","wütend"],["froh","froh"],["muede","müde"],["enttaeuscht","enttäuscht"],
+["lustig","lustig"],["aengstlich","ängstlich"],["traurig","traurig"],["genervt","genervt"]];
+
+const MEMO=[["der Streit","la dispute"],["weinen","pleurer"],["lachen","rire"],["die Wahrheit","la vérité"],
+["vergessen","oublier"],["einverstanden","d’accord"],["sich wohlfühlen","se sentir bien"],["sich erinnern","se souvenir"]];
+
+const OPPOS=[["laut","leise"],["ordentlich","unordentlich"],["viel","wenig"],["romantisch","unromantisch"],
+["interessant","langweilig"],["lustig","traurig"],["sich freuen","sich ärgern"],["gute Laune","schlechte Laune"]];
+
+const SALAT=[["WEINEN","pleurer"],["LACHEN","rire"],["STREITEN","(se) disputer"],["AUFRÄUMEN","ranger"],
+["VERGESSEN","oublier"],["BESUCHEN","rendre visite"],["ANRUFEN","appeler (au téléphone)"],["ABSCHREIBEN","copier"]];
+
+const QCM=[
+ ["Ton ami a eu une très mauvaise note et il pleure.",["Super!","Was ist denn los?","Ich bin gut drauf."],1],
+ ["Tu arrives 20 minutes en retard au rendez-vous.",["Lass mich in Ruhe!","Quatsch!","Tut mir echt leid!"],2],
+ ["Ta sœur dit que tu as pris son pull. Ce n’est pas vrai !",["Quatsch! Das ist nicht die Wahrheit!","Danke schön!","Ich bin froh."],0],
+ ["Tu veux être seul-e dans ta chambre.",["Hört auf!","Lass mich in Ruhe!","Ich freue mich."],1],
+ ["Le prof propose de ranger la classe ensemble. Tu es d’accord.",["Ich bin nicht einverstanden!","Es nervt mich!","Okay, ich bin einverstanden."],2],
+ ["Tes deux petits frères crient et se disputent.",["Hört mit dem Streit auf!","Wie romantisch!","Ich bin müde."],0],
+ ["Ton amie t’invite à sa fête. Tu es content-e !",["Ich ärgere mich.","Ich freue mich!","Es stört mich."],1],
+ ["Ta mère demande pourquoi tu es fâché-e.",["Ich bin gut drauf.","Tut mir leid.","Ich bin sauer, weil mein Bruder mein Handy genommen hat."],2]];
+
+const PUZ=[["Es nervt mich, wenn","mein Bruder laut Musik hört."],["Meine Mutter ist genervt, weil","ich nicht aufräume."],
+["Heute hatte ich Streit","mit Ben."],["Ich bin froh, wenn","du zu meiner Party kommst."],["Die Stimmung","ist heute schlecht."],
+["Ich habe sehr gute","Laune."],["Meine Mutter sagt, ich soll","mein Zimmer aufräumen."],["Er hat sich bei mir","entschuldigt."]];
+
+const DIALOG=[["J","Hallo Lena! Wie geht’s?"],["L","Ach, nicht so gut. Ich habe schlechte {Laune}."],["J","Was ist denn {los}?"],
+["L","Ich hatte {Streit} mit meiner Freundin Sara."],["J","Warum?"],["L","Sie hat im Test von mir {abgeschrieben}."],
+["L","Jetzt haben wir beide eine schlechte {Note}."],["J","Oh nein! Bist du {sauer}?"],
+["L","Ja, und auch {enttäuscht}. Sie ist doch meine beste Freundin!"],["J","Hat sie sich {entschuldigt}?"],
+["L","Nein, sie sagt, das ist alles {Quatsch}."],["J","Sprich mit ihr! Sag ihr die {Wahrheit}."],["L","Du hast recht. Danke, Jonas!"]];
+
+const BLITZ=[["Laisse-moi tranquille !",["lass mich in ruhe"]],["Je suis désolé-e.",["tut mir leid","es tut mir leid","sorry"]],
+["Je ne suis pas d’accord !",["ich bin nicht einverstanden"]],["se réjouir",["sich freuen","freuen"]],["la dispute",["der streit"]],
+["pleurer",["weinen"]],["déçu-e",["enttäuscht"]],["être de bonne humeur",["gut drauf sein","gute laune haben"]]];
+
+const MISSIONS=[
+ {id:"karten",t:"Lernkarten",de:"Cartes à retourner",min:4,max:0},
+ {id:"smiley",t:"Smiley-Detektiv",de:"Les émotions",min:3,max:8},
+ {id:"memo",t:"Memory",de:"Allemand ↔ français",min:5,max:8},
+ {id:"oppo",t:"Gegenteile",de:"Les contraires",min:3,max:8},
+ {id:"salat",t:"Buchstabensalat",de:"Lettres mélangées",min:5,max:8},
+ {id:"qcm",t:"Was sagst du?",de:"Situations",min:4,max:8},
+ {id:"puz",t:"Satz-Puzzle",de:"Phrases",min:4,max:8},
+ {id:"dial",t:"Dialog",de:"Lena a des ennuis",min:5,max:10},
+ {id:"blitz",t:"Blitz-Quiz",de:"Bonus éclair",min:2,max:8},
+ {id:"bilan",t:"Bilan",de:"Mon score",min:0,max:0}];
+
+/* ======================= HELPERS ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function shuffle(a,seed=Date.now()%100000+1){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function norm(s){return s.toLowerCase().replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü").replace(/ß/g,"ss")
+  .replace(/[.,!?;:«»"“„’'()-]/g," ").replace(/\s+/g," ").trim()}
+const scores={}; const done={};
+MISSIONS.forEach(m=>{scores[m.id]=0});
+$("#max").textContent=MISSIONS.reduce((a,m)=>a+m.max,0);
+function setScore(id,v){scores[id]=v;done[id]=true;$("#total").textContent=Object.values(scores).reduce((a,b)=>a+b,0);renderNav()}
+function mark(el,good){el.classList.remove("ok","ko");el.classList.add(good?"ok":"ko")}
+function head(m,cons){return `<div class="mh"><h2>${MISSIONS.indexOf(m)+1}. ${m.t}</h2><span class="de">${m.de}</span>${m.min?`<span class="time">⏱ ~${m.min} min</span>`:""}</div><div class="cons">${cons}</div>`}
+function actions(id,max){return `<div class="actions"><button class="btn" data-check="${id}">✔ Vérifier</button><button class="btn sec" data-reset="${id}">↺ Recommencer</button><span class="res" id="res-${id}"></span>
+  <button class="btn y" style="margin-left:auto" data-next>Mission suivante →</button></div>`}
+function result(id,n,max){const el=$("#res-"+id);el.textContent=`${n} / ${max} ${n===max?"🎉 Perfekt!":n>=max*0.6?"👍 Gut!":"💪 Corrige tes erreurs et réessaie !"}`;setScore(id,n)}
+function opts(list,blank="— choisis —"){return `<option value="">${blank}</option>`+list.map(x=>`<option>${esc(x)}</option>`).join("")}
+
+/* ======================= FACES ======================= */
+function face(k){const d=(x,y,r=3.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1b2a1c" stroke="none"/>`;
+ const T=(x,y,s,t)=>`<text x="${x}" y="${y}" font-family="Nunito" font-weight="800" font-size="${s}" fill="#1b2a1c" stroke="none">${t}</text>`;
+ let p={froh:d(38,47)+d(62,47)+'<path d="M34 64 Q50 78 66 64"/>',
+ traurig:d(38,49)+d(62,49)+'<path d="M36 74 Q50 62 64 74"/><path d="M38 56 Q34 64 38 66 Q42 64 38 56Z" fill="#4fc3f7" stroke-width="1.5"/>',
+ wuetend:'<path d="M30 38 L44 46"/><path d="M70 38 L56 46"/>'+d(39,51)+d(61,51)+'<rect x="37" y="64" width="26" height="11" rx="2" fill="#fff"/><path d="M43 64 V75 M50 64 V75 M57 64 V75"/><path d="M22 22 q-4 -6 0 -12 M50 15 q-4 -6 0 -12 M78 22 q-4 -6 0 -12" stroke="#c62828"/>',
+ muede:'<path d="M32 49 Q38 53 44 49"/><path d="M56 49 Q62 53 68 49"/><ellipse cx="50" cy="70" rx="6" ry="5"/>'+T(72,22,13,"z")+T(80,13,17,"Z"),
+ aengstlich:'<circle cx="38" cy="48" r="7" fill="#fff"/><circle cx="62" cy="48" r="7" fill="#fff"/>'+d(38,49,2.5)+d(62,49,2.5)+'<path d="M34 70 l5 -4 l5 4 l5 -4 l5 4 l5 -4 l5 4"/><path d="M80 34 Q76 42 80 45 Q84 42 80 34Z" fill="#4fc3f7" stroke-width="1.5"/>',
+ genervt:'<circle cx="38" cy="48" r="7" fill="#fff"/><circle cx="62" cy="48" r="7" fill="#fff"/>'+d(36,43,3)+d(60,43,3)+'<path d="M38 70 L62 68"/>'+T(66,92,12,"pff"),
+ lustig:'<path d="M32 49 l6 -5 l6 5"/><path d="M56 49 l6 -5 l6 5"/><path d="M32 60 H68 Q66 82 50 82 Q34 82 32 60Z" fill="#fff"/>'+T(66,22,12,"haha"),
+ enttaeuscht:'<path d="M31 42 L44 46"/><path d="M69 42 L56 46"/><path d="M33 51 Q38 55 43 51"/><path d="M57 51 Q62 55 67 51"/><path d="M40 72 Q50 66 60 72"/>'+T(66,22,12,"ohh…")}[k];
+ const fill=k==="wuetend"?"#ffccbc":k==="froh"||k==="lustig"?"#fff59d":"#fff3c4";
+ return `<svg viewBox="0 0 100 100"><g fill="none" stroke="#1b2a1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="55" r="36" fill="${fill}"/>${p}</g></svg>`}
+
+/* ======================= RENDER MISSIONS ======================= */
+const R={};
+R.karten=m=>{const c=shuffle(CARDS,11);
+ return head(m,"Clique sur chaque carte pour voir la traduction. Lis le mot à voix haute, puis retourne la carte. Quand tu as vu les 24 cartes, la mission est réussie ✓")
+ +`<div class="grid g4">${c.map(([de,fr])=>`<div class="fl" onclick="flip(this)"><div class="in"><div class="f">${esc(de)}</div><div class="b">${esc(fr)}</div></div></div>`).join("")}</div>
+ <div class="actions"><span class="res" id="res-karten">0 / ${CARDS.length} cartes vues</span><button class="btn y" style="margin-left:auto" data-next>Mission suivante →</button></div>`};
+window.flip=el=>{el.classList.toggle("flip");el.classList.add("seen");const n=document.querySelectorAll(".fl.seen").length;
+ $("#res-karten").textContent=`${n} / ${CARDS.length} cartes vues${n===CARDS.length?" 🎉":""}`;if(n===CARDS.length){done.karten=true;renderNav()}};
+
+R.smiley=m=>{const words=FACES.map(f=>f[1]).sort((a,b)=>a.localeCompare(b,"de"));
+ return head(m,"Regarde chaque visage. Comment se sent la personne ? Choisis le bon adjectif.")
+ +`<div class="grid g4">${FACES.map(([k],i)=>`<div class="face">${face(k)}<div><b>Ich bin …</b></div><select data-i="${i}">${opts(words)}</select></div>`).join("")}</div>`+actions("smiley")};
+
+let memo={first:null,lock:false,found:0,moves:0};
+R.memo=m=>{memo={first:null,lock:false,found:0,moves:0};
+ const cards=shuffle(MEMO.flatMap(([de,fr],i)=>[{t:de,p:i,fr:0},{t:fr,p:i,fr:1}]));
+ return head(m,"Retourne deux cartes : un mot allemand 🟩 et sa traduction française ⬜. Trouve les 8 paires avec le moins d’essais possible !")
+ +`<div class="mem">${cards.map(c=>`<button class="mc ${c.fr?"fr":""}" data-p="${c.p}" data-t="${esc(c.t)}" onclick="memoClick(this)">?</button>`).join("")}</div>
+ <div class="actions"><span class="res" id="res-memo">Paires : 0 / 8 · Essais : 0</span><button class="btn sec" data-reset="memo">↺ Recommencer</button><button class="btn y" style="margin-left:auto" data-next>Mission suivante →</button></div>`};
+window.memoClick=b=>{if(memo.lock||b.classList.contains("open")||b.classList.contains("found"))return;
+ b.classList.add("open");b.textContent=b.dataset.t;
+ if(!memo.first){memo.first=b;return}
+ const a=memo.first;memo.first=null;memo.moves++;
+ if(a.dataset.p===b.dataset.p&&a.classList.contains("fr")!==b.classList.contains("fr")){a.classList.add("found");b.classList.add("found");memo.found++}
+ else{memo.lock=true;a.classList.add("bad");b.classList.add("bad");setTimeout(()=>{[a,b].forEach(x=>{x.classList.remove("open","bad");x.textContent="?"});memo.lock=false},900)}
+ $("#res-memo").textContent=`Paires : ${memo.found} / 8 · Essais : ${memo.moves}${memo.found===8?" 🎉 Bravo !":""}`;
+ if(memo.found===8)setScore("memo",8)};
+
+R.oppo=m=>{const ans=shuffle(OPPOS.map(o=>o[1]),5);
+ return head(m,"Choisis le contraire de chaque mot.")
+ +`<div class="grid g2">${OPPOS.map(([a],i)=>`<div class="row"><span class="l">${a}</span><span class="neq">≠</span><select data-i="${i}">${opts(ans)}</select></div>`).join("")}</div>`+actions("oppo")};
+
+R.salat=m=>{const r=rng(42);
+ const scr=w=>{let s=w;while(s===w){s=w.split("").sort(()=>r()-.5).join("")}return s};
+ return head(m,"Les lettres de ces verbes sont mélangées ! Remets-les dans l’ordre. L’indice en français t’aide. (Tu peux écrire ae pour ä.)")
+ +`<div class="grid g2">${SALAT.map(([w,fr],i)=>`<div class="row" style="flex-direction:column;align-items:flex-start"><span class="scr">${scr(w)}</span><span class="hint">💡 ${fr}</span><input type="text" data-i="${i}" placeholder="Écris le verbe…" style="width:100%"></div>`).join("")}</div>`+actions("salat")};
+
+R.qcm=m=>head(m,"Lis la situation. Que dis-tu ? Choisis la bonne réaction.")
+ +`<div class="grid g2">${QCM.map(([s,o],i)=>`<div class="q" data-i="${i}"><div class="sit">${i+1}. ${s}</div>${o.map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}">${esc(t)}</label>`).join("")}</div>`).join("")}</div>`+actions("qcm");
+
+R.puz=m=>{const ends=shuffle(PUZ.map(p=>p[1]),9);
+ return head(m,"Ces phrases ont été coupées en deux. Choisis la bonne fin pour chaque début.")
+ +`<div class="grid">${PUZ.map(([a],i)=>`<div class="row"><span class="l" style="min-width:250px">${i+1}. ${a} …</span><select data-i="${i}" style="flex:1">${opts(ends)}</select></div>`).join("")}</div>`+actions("puz")};
+
+R.dial=m=>{let k=0;const bank=shuffle(DIALOG.flatMap(d=>[...d[1].matchAll(/\{(.+?)\}/g)].map(x=>x[1])),3);
+ return head(m,"Lena raconte ses problèmes à Jonas. Complète le dialogue avec les mots de la boîte (chaque mot une seule fois).")
+ +`<div class="bank">${bank.map(b=>`<span>${b}</span>`).join("")}</div>
+ <div class="dl">${DIALOG.map(([w,t])=>`<span class="who ${w}">${w==="L"?"Lena":"Jonas"}</span><span>${esc(t).replace(/\{(.+?)\}/g,()=>`<input type="text" data-i="${k++}">`)}</span>`).join("")}</div>`+actions("dial")};
+const DIAL_ANS=DIALOG.flatMap(d=>[...d[1].matchAll(/\{(.+?)\}/g)].map(x=>x[1]));
+
+let blitzT=null;
+R.blitz=m=>head(m,"Bonus éclair ! Clique sur « Go », puis traduis le plus vite possible en allemand. Tu as 2 minutes ⚡ (Tu peux écrire ae pour ä.)")
+ +`<div class="actions" style="margin:0 0 12px"><button class="btn y" id="blitzGo">⚡ Go !</button><span id="blitzClock">2:00</span></div>
+ <div class="grid" id="blitzBox" style="opacity:.35;pointer-events:none">${BLITZ.map(([fr],i)=>`<div class="bt"><span class="fr">${i+1}. ${fr}</span><input type="text" data-i="${i}"></div>`).join("")}</div>`+actions("blitz");
+
+R.bilan=()=>{const rows=MISSIONS.filter(m=>m.max).map(m=>`<tr><td>${MISSIONS.indexOf(m)+1}. ${m.t}</td><td>${done[m.id]?scores[m.id]:"–"} / ${m.max}</td></tr>`).join("");
+ const tot=Object.values(scores).reduce((a,b)=>a+b,0),max=+$("#max").textContent;const pct=tot/max;
+ return `<div class="mh"><h2>🏆 Mon bilan</h2></div>
+ <div class="big">${tot} / ${max}</div><p style="text-align:center;font-weight:800;font-size:1.2rem">${pct>=.9?"🌟 Ausgezeichnet! Tu maîtrises ce vocabulaire !":pct>=.7?"😊 Sehr gut! Encore un petit effort !":pct>=.5?"🙂 Gut! Révise les mots difficiles.":"💪 Weiter so! Refais les missions avec ton Wort-Schatz."}</p>
+ <table class="sc">${rows}</table>
+ <div class="self card" style="box-shadow:none;border:2px solid var(--gl)"><b>Je peux…</b>
+ <label><input type="checkbox"> dire comment je me sens. <i>(Ich bin froh / sauer / gut drauf …)</i></label>
+ <label><input type="checkbox"> réagir quand quelqu’un se dispute ou est triste. <i>(Was ist los? Hört auf!)</i></label>
+ <label><input type="checkbox"> m’excuser et dire que je ne suis pas d’accord. <i>(Tut mir leid. Ich bin nicht einverstanden.)</i></label></div>
+ <p class="hint" style="text-align:center">📸 Montre ton bilan à ton enseignante.</p>`};
+
+/* ======================= CHECKS ======================= */
+const C={};
+C.smiley=()=>{let n=0;document.querySelectorAll("#main select").forEach(s=>{const g=s.value===FACES[s.dataset.i][1];mark(s,g);n+=g});result("smiley",n,8)};
+C.oppo=()=>{let n=0;document.querySelectorAll("#main select").forEach(s=>{const g=s.value===OPPOS[s.dataset.i][1];mark(s,g);n+=g});result("oppo",n,8)};
+C.puz=()=>{let n=0;document.querySelectorAll("#main select").forEach(s=>{const g=s.value===PUZ[s.dataset.i][1];mark(s,g);n+=g});result("puz",n,8)};
+C.salat=()=>{let n=0;document.querySelectorAll("#main input").forEach(s=>{const g=norm(s.value)===norm(SALAT[s.dataset.i][0]);mark(s,g);n+=g});result("salat",n,8)};
+C.dial=()=>{let n=0;document.querySelectorAll("#main .dl input").forEach(s=>{const g=norm(s.value)===norm(DIAL_ANS[s.dataset.i]);mark(s,g);n+=g});result("dial",n,10)};
+C.blitz=()=>{clearInterval(blitzT);let n=0;document.querySelectorAll("#blitzBox input").forEach(s=>{const g=BLITZ[s.dataset.i][1].includes(norm(s.value));mark(s,g);n+=g});result("blitz",n,8)};
+C.qcm=()=>{let n=0;document.querySelectorAll("#main .q").forEach(q=>{const i=q.dataset.i,c=q.querySelector("input:checked");
+ q.querySelectorAll("label").forEach(l=>l.classList.remove("ok","ko"));if(c){const g=+c.value===QCM[i][2];mark(c.parentElement,g);n+=g}});result("qcm",n,8)};
+C.memo=()=>{};
+
+/* ======================= NAV ======================= */
+let cur="karten";
+function renderNav(){$("#nav").innerHTML=MISSIONS.map((m,i)=>`<button class="${m.id===cur?"on":""} ${done[m.id]?"done":""}" data-go="${m.id}">${m.id==="bilan"?"🏆":i+1+"."} ${m.t}<span class="st">${done[m.id]?"✅":""}</span></button>`).join("")}
+function go(id){cur=id;clearInterval(blitzT);const m=MISSIONS.find(x=>x.id===id);$("#main").innerHTML=`<div class="card">${R[id](m)}</div>`;renderNav();window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-check],[data-reset],[data-next],#blitzGo");if(!t)return;
+ if(t.dataset.go)go(t.dataset.go);
+ else if(t.dataset.check)C[t.dataset.check]();
+ else if(t.dataset.reset)go(t.dataset.reset);
+ else if(t.hasAttribute("data-next")){const i=MISSIONS.findIndex(m=>m.id===cur);go(MISSIONS[Math.min(i+1,MISSIONS.length-1)].id)}
+ else if(t.id==="blitzGo"){t.disabled=true;const box=$("#blitzBox");box.style.opacity=1;box.style.pointerEvents="auto";box.querySelector("input").focus();
+  let s=120;blitzT=setInterval(()=>{s--;$("#blitzClock").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  if(s<=0){clearInterval(blitzT);box.querySelectorAll("input").forEach(i=>i.disabled=true);C.blitz()}},1000)}});
+
+/* ======================= TIMER ======================= */
+let left=35*60,tick=null;
+function showT(){$("#timer").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;$("#timer").classList.toggle("warn",left<=300)}
+$("#tBtn").onclick=()=>{if(tick){clearInterval(tick);tick=null;$("#tBtn").textContent="▶ Reprendre";return}
+ $("#tBtn").textContent="⏸ Pause";tick=setInterval(()=>{left--;showT();if(left<=0){clearInterval(tick);tick=null;$("#tBtn").textContent="✓ Terminé";$("#banner").style.display="block"}},1000)};
+
+/* ======================= CORRIGÉ (SHA-256) ======================= */
+const HASH="a651fe71998943f9c0f3387238afe33d61b6cd19a27969c6b19c6f55a94771d6";
+function sha256js(ascii){function r(v,a){return(v>>>a)|(v<<(32-a))}const mp=Math.pow,maxW=mp(2,32);let res="",words=[],bl=ascii.length*8,hash=[],k=[],pc=0,ic={};
+ for(let c=2;pc<64;c++){if(!ic[c]){for(let i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*maxW)|0;k[pc++]=(mp(c,1/3)*maxW)|0}}
+ hash=hash.slice(0,8);ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
+ for(let i=0;i<ascii.length;i++){words[i>>2]|=ascii.charCodeAt(i)<<((3-i)%4)*8}words[words.length]=((bl/maxW)|0);words[words.length]=bl;
+ for(let j=0;j<words.length;){const w=words.slice(j,j+=16),oh=hash;hash=hash.slice(0,8);
+  for(let i=0;i<64;i++){const w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   const t1=hash[7]+(r(e,6)^r(e,11)^r(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+   const t2=(r(a,2)^r(a,13)^r(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+  for(let i=0;i<8;i++)hash[i]=(hash[i]+oh[i])|0}
+ for(let i=0;i<8;i++)for(let j=3;j+1;j--){const b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16)}return res}
+async function sha(s){try{if(crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}
+ return sha256js(unescape(encodeURIComponent(s)))}
+$("#keyBtn").onclick=()=>{$("#pwModal").classList.add("on");$("#pwErr").style.display="none";$("#pw").value="";$("#pw").focus()};
+$("#pwCancel").onclick=()=>$("#pwModal").classList.remove("on");
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pwOk").click()});
+$("#pwOk").onclick=async()=>{if(await sha($("#pw").value.trim())!==HASH){$("#pwErr").style.display="block";return}
+ $("#pwModal").classList.remove("on");cur="";renderNav();
+ const L=(arr)=>`<ol>${arr.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+ $("#main").innerHTML=`<div class="card" id="key" style="border-top-color:var(--y)"><div class="mh"><h2>🔓 Corrigé</h2><button class="btn sec" style="margin-left:auto" onclick="go('karten')">Fermer</button></div>
+ <h3>2. Smiley-Detektiv</h3>${L(FACES.map(f=>`Ich bin <b>${f[1]}</b>.`))}
+ <h3>3. Memory</h3>${L(MEMO.map(p=>`<b>${p[0]}</b> = ${p[1]}`))}
+ <h3>4. Gegenteile</h3>${L(OPPOS.map(o=>`${o[0]} ≠ <b>${o[1]}</b>`))}
+ <h3>5. Buchstabensalat</h3>${L(SALAT.map(s=>`<b>${s[0].toLowerCase()}</b> (${s[1]})`))}
+ <h3>6. Was sagst du?</h3>${L(QCM.map(q=>`<b>${esc(q[1][q[2]])}</b>`))}
+ <h3>7. Satz-Puzzle</h3>${L(PUZ.map(p=>`${p[0]} <b>${p[1]}</b>`))}
+ <h3>8. Dialog</h3>${L(DIAL_ANS.map(a=>`<b>${a}</b>`))}
+ <h3>9. Blitz-Quiz</h3>${L(BLITZ.map(b=>`${b[0]} → <b>${b[1][0].replace(/^./,c=>c.toUpperCase())}</b>`))}
+ <p class="hint">Saisie tolérante : majuscules/minuscules et ponctuation ignorées, « ae/oe/ue » accepté pour « ä/ö/ü ».</p></div>`};
+
+go("karten");
+</script>
+</body>
+</html>
